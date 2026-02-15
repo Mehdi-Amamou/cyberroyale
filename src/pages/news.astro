@@ -1,0 +1,95 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="News - Cyber Sécurité">
+    <link rel="stylesheet" href="/src/styles/clash-royale.css" />
+
+  <section class="news">
+    <h1>🛡️ Nouvelle menace en cybersécurité : hausse des attaques de phishing en Tunisie</h1>
+    
+    <p>
+      Ces derniers mois, les attaques de <strong>phishing</strong> ont fortement augmenté en Tunisie.
+      De nombreux citoyens reçoivent des SMS ou des emails frauduleux se faisant passer
+      pour des banques, des services de livraison ou des institutions publiques.
+    </p>
+
+    <p>Les messages contiennent souvent :</p>
+
+    <ul>
+      <li>Des liens vers de faux sites web imitant des plateformes officielles</li>
+      <li>Des demandes urgentes de vérification de compte</li>
+      <li>Des menaces de blocage immédiat</li>
+    </ul>
+
+    <p>
+      Une fois que l’utilisateur entre ses informations personnelles
+      (mot de passe, numéro de carte bancaire, code SMS),
+      les fraudeurs peuvent accéder à ses comptes et voler de l’argent.
+    </p>
+
+    <h2>🔐 Comment se protéger ?</h2>
+
+    <ul>
+      <li>Vérifier toujours l’adresse du site web</li>
+      <li>Ne jamais partager son code de vérification par SMS</li>
+      <li>Activer l’authentification à deux facteurs (2FA)</li>
+      <li>Utiliser des mots de passe différents pour chaque service</li>
+    </ul>
+
+    <p>
+      Les experts rappellent que la vigilance reste la meilleure défense face aux cybermenaces.
+    </p>
+  </section>
+  <nav class="bottom-nav">
+    <a href="/clash-demo" class="nav-item ">
+      <div class="icon">⚔️</div>
+      <div class="label">Combat</div>
+    </a>
+    
+    <a href="/leaderboard" class="nav-item ">
+      <div class="icon">🏆</div>
+      <div class="label">Classement</div>
+    </a>
+    
+    <a href="/news" class="nav-item active">
+      <div class="icon">📣</div>
+      <div class="label">News</div>
+    </a>
+    
+    <a href="/Social" class="nav-item ">
+      <div class="icon">💬</div>
+      <div class="label">Social</div>
+    </a>
+    
+    <a href="/profile" class="nav-item">
+        <div class="icon">🪪</div>
+        <div class="label">Profile</div>
+      </a>
+  </nav>
+
+
+  <style>
+    .news {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+  </style>
+</Layout>
+

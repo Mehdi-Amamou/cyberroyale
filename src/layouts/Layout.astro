@@ -1,0 +1,357 @@
+---
+import { SITE_TITLE } from '../consts';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Level Up Your Security. Defend Your Digital Life." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles/clash.css" />
+    <link rel="stylesheet" href="/styles/clash-royale.css" />
+    <title>{title} | {SITE_TITLE}</title>
+  </head>
+  <body>
+    <!-- Top Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <a href="/" class="flex items-center gap-3">
+            <span class="text-3xl">🛡️</span>
+            <div>
+              <h1 class="text-2xl font-bold" style="color: #fbbf24;">{SITE_TITLE}</h1>
+              <p class="text-sm text-blue-100">Level Up Your Security 🇹🇳</p>
+            </div>
+          </a>
+          
+          <div class="flex items-center gap-4">
+            <a href="/dashboard" class="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition">
+              Dashboard
+            </a>
+            <div class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-lg">
+              <span class="text-xl">🏆</span>
+              <span class="font-bold">0 XP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="min-h-[calc(100vh-200px)]">
+      <slot />
+    </main>
+
+    <!-- Navigation Bar (Before Footer) -->
+    <nav class="bg-gray-900 text-white py-6 mt-12 border-t-4 border-purple-600">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-center items-center gap-8 flex-wrap">
+          <a href="/" class="flex items-center gap-2 hover:text-purple-400 transition text-lg">
+            <span>🏠</span>
+            <span class="font-semibold">Home</span>
+          </a>
+          <a href="/dashboard" class="flex items-center gap-2 hover:text-purple-400 transition text-lg">
+            <span>📊</span>
+            <span class="font-semibold">Dashboard</span>
+          </a>
+          <a href="/missions" class="flex items-center gap-2 hover:text-purple-400 transition text-lg">
+            <span>🎯</span>
+            <span class="font-semibold">Missions</span>
+          </a>
+          <a href="/leaderboard" class="flex items-center gap-2 hover:text-purple-400 transition text-lg">
+            <span>🏆</span>
+            <span class="font-semibold">Leaderboard</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-8">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col items-center gap-4">
+          <div class="flex gap-6">
+            <a href="https://github.com" target="_blank" class="hover:text-white transition">
+              GitHub
+            </a>
+            <a href="https://twitter.com" target="_blank" class="hover:text-white transition">
+              Twitter
+            </a>
+            <a href="mailto:contact@cyberrank.tn" class="hover:text-white transition">
+              Contact
+            </a>
+          </div>
+          <div class="text-center border-t border-gray-800 pt-4 w-full">
+            <p class="text-sm">
+              © {new Date().getFullYear()} CyberRank TN. Built for a safer digital Tunisia. 🇹🇳
+            </p>
+            <p class="text-xs mt-2 text-gray-500">
+              Protecting Tunisian users from cyber threats through gamified security awareness.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* CLASH ROYALE STYLE CSS - Integrated */
+  
+  :root {
+    --royal-purple: #5b21b6;
+    --royal-purple-dark: #4c1d95;
+    --royal-blue: #1e40af;
+    --neon-orange: #f97316;
+    --bright-yellow: #fbbf24;
+    --clash-gold: #fcd34d;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background: linear-gradient(180deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+    min-height: 100vh;
+    color: white;
+  }
+
+  /* Leaderboard Table Styles */
+  .leaderboard-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .leaderboard-table thead {
+    background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%);
+  }
+
+  .leaderboard-table thead th {
+    padding: 1.5rem;
+    text-align: left;
+    font-weight: 900;
+    color: #fbbf24;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 3px solid #fbbf24;
+  }
+
+  .leaderboard-table tbody tr {
+    background: rgba(88, 28, 135, 0.3);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    transition: all 0.2s;
+  }
+
+  .leaderboard-table tbody tr:hover {
+    background: rgba(139, 92, 246, 0.4);
+    transform: translateX(4px);
+  }
+
+  .leaderboard-table tbody tr.user-row {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.4) 0%, rgba(147, 51, 234, 0.4) 100%);
+    border: 2px solid #3b82f6;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  }
+
+  .leaderboard-table tbody td {
+    padding: 1.25rem 1.5rem;
+    color: white;
+  }
+
+  .rank-number {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #a78bfa;
+  }
+
+  .rank-medal {
+    font-size: 2rem;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .user-avatar {
+    font-size: 2rem;
+  }
+
+  .user-name {
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+
+  .rank-badge.cyber-elite {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #7c2d12;
+  }
+
+  .rank-badge.firewall-guardian {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+  }
+
+  .rank-badge.threat-hunter {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    color: white;
+  }
+
+  .rank-badge.digital-rookie {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+  }
+
+  .xp-value {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #a78bfa;
+  }
+
+  .missions-value {
+    color: #c4b5fd;
+  }
+
+  /* Stats Cards */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .stat-card-clash {
+    background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 3px solid rgba(167, 139, 250, 0.5);
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-card-clash:hover {
+    transform: translateY(-6px);
+    border-color: #fbbf24;
+    box-shadow: 0 15px 35px rgba(251, 191, 36, 0.4);
+  }
+
+  .stat-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .stat-value {
+    font-size: 3rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  .stat-label {
+    font-size: 1rem;
+    color: #c4b5fd;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 0.5rem;
+  }
+
+  /* CTA Section */
+  .cta-clash {
+    background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fcd34d 100%);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 4px solid #fbbf24;
+    box-shadow: 0 10px 30px rgba(251, 191, 36, 0.5);
+    text-align: center;
+    margin: 3rem 0;
+  }
+
+  .cta-clash h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1rem;
+  }
+
+  .btn-clash {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: white;
+    color: #f97316;
+    font-weight: 900;
+    font-size: 1.25rem;
+    border-radius: 15px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-clash:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  /* XP Progress Bar */
+  .xp-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+  }
+
+  .xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+    transition: width 0.3s;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+  }
+
+  /* Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+</style>

@@ -1,0 +1,218 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_TAGLINE, MISSIONS, RANKS } from '../consts';
+---
+
+<Layout title="Home">
+  <link rel="stylesheet" href="/src/styles/clash-royale.css" />
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <div class="flex justify-center mb-6">
+        <div class="text-8xl animate-bounce">🛡️</div>
+      </div>
+      
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">
+        CyberRank TN
+      </h1>
+      
+      <p class="text-2xl md:text-3xl mb-4 font-light">
+        {SITE_TAGLINE}
+      </p>
+      
+      <p class="text-xl mb-8 text-blue-100 max-w-3xl mx-auto">
+        Don't just learn about security—<strong>prove it</strong>. Complete real security missions, 
+        climb the ranks, and become Tunisia's Most Cyber Aware User. 🇹🇳
+      </p>
+      
+      <div class="flex gap-4 justify-center flex-wrap">
+        <a 
+          href="/missions"
+          class="px-8 py-4 bg-white text-purple-600 font-bold text-lg rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition"
+        >
+          🎯 Start Your First Mission
+        </a>
+        <a 
+          href="/dashboard"
+          class="px-8 py-4 bg-purple-800/50 backdrop-blur text-white font-bold text-lg rounded-xl border-2 border-white/30 hover:bg-purple-800/70 transition"
+        >
+          📊 View Dashboard
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">
+        Why This Matters in Tunisia 🇹🇳
+      </h2>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center p-8 bg-red-50 rounded-xl border-2 border-red-200">
+          <div class="text-5xl mb-4">🚨</div>
+          <h3 class="text-3xl font-bold text-red-600 mb-2">70%</h3>
+          <p class="text-gray-700">of Tunisians use weak passwords</p>
+        </div>
+        
+        <div class="text-center p-8 bg-orange-50 rounded-xl border-2 border-orange-200">
+          <div class="text-5xl mb-4">📱</div>
+          <h3 class="text-3xl font-bold text-orange-600 mb-2">+40%</h3>
+          <p class="text-gray-700">increase in banking fraud (2024)</p>
+        </div>
+        
+        <div class="text-center p-8 bg-yellow-50 rounded-xl border-2 border-yellow-200">
+          <div class="text-5xl mb-4">🔐</div>
+          <h3 class="text-3xl font-bold text-yellow-600 mb-2">&lt;20%</h3>
+          <p class="text-gray-700">have 2FA enabled on social media</p>
+        </div>
+      </div>
+      
+      <div class="mt-12 text-center">
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Facebook hijacking, WhatsApp theft, and banking fraud are <strong>real threats</strong> in Tunisia. 
+          CyberRank TN helps you take <strong>verified action</strong> to protect yourself.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">
+        How It Works
+      </h2>
+      
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-5xl mb-4">1️⃣</div>
+          <h3 class="text-xl font-bold mb-3 text-gray-900">Choose Mission</h3>
+          <p class="text-gray-600">Pick a security task like "Enable 2FA on Facebook"</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-5xl mb-4">2️⃣</div>
+          <h3 class="text-xl font-bold mb-3 text-gray-900">Complete It</h3>
+          <p class="text-gray-600">Follow the guide and secure your account</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-5xl mb-4">3️⃣</div>
+          <h3 class="text-xl font-bold mb-3 text-gray-900">Verify with AI</h3>
+          <p class="text-gray-600">Upload a screenshot—our AI verifies completion</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-5xl mb-4">4️⃣</div>
+          <h3 class="text-xl font-bold mb-3 text-gray-900">Earn XP & Rank Up</h3>
+          <p class="text-gray-600">Climb the leaderboard and become Cyber Elite!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rank System Preview -->
+  <section class="py-16 bg-gradient-to-br from-purple-900 to-blue-900 text-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12">
+        Climb The Ranks
+      </h2>
+      
+      <div class="grid md:grid-cols-3 lg:grid-cols-6 gap-6">
+        {RANKS.map((rank) => (
+          <div class="bg-white/10 backdrop-blur p-6 rounded-xl text-center border-2 hover:bg-white/20 transition" style={`border-color: ${rank.color}`}>
+            <div class="text-5xl mb-3">{rank.emoji}</div>
+            <h3 class="font-bold mb-2" style={`color: ${rank.color}`}>
+              {rank.name}
+            </h3>
+            <p class="text-sm text-gray-300">{rank.xpRequired} XP</p>
+          </div>
+        ))}
+      </div>
+      
+      <div class="mt-12 text-center">
+        <p class="text-xl mb-6">
+          Which rank will you reach? 🏆
+        </p>
+        <a 
+          href="/leaderboard"
+          class="inline-block px-8 py-4 bg-yellow-500 text-gray-900 font-bold text-lg rounded-xl shadow-lg hover:bg-yellow-400 transition"
+        >
+          View Leaderboard
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Preview -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-4 text-gray-900">
+        Available Missions
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        {MISSIONS.length} missions ready to secure your digital life
+      </p>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {MISSIONS.slice(0, 6).map((mission) => (
+          <div class="bg-gray-50 p-6 rounded-xl border-2 border-gray-200 hover:border-purple-400 transition">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-4xl">{mission.icon}</span>
+              <div>
+                <h3 class="font-bold text-lg text-gray-900">{mission.title}</h3>
+                <span class="text-purple-600 font-semibold">+{mission.xp} XP</span>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600">{mission.description}</p>
+          </div>
+        ))}
+      </div>
+      
+      <div class="text-center mt-8">
+        <a 
+          href="/missions"
+          class="inline-block px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition"
+        >
+          View All Missions →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16 bg-gradient-to-r from-green-600 to-teal-600 text-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold mb-6">
+        Ready to Protect Your Digital Life?
+      </h2>
+      <p class="text-xl mb-8">
+        Join thousands of Tunisians taking control of their cybersecurity. 
+        No lectures. Just action. 🇹🇳
+      </p>
+      <a 
+        href="/missions"
+        class="inline-block px-10 py-5 bg-white text-green-600 font-bold text-xl rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition"
+      >
+        🎯 Start Your Security Journey
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  .animate-bounce {
+    animation: bounce 2s infinite;
+  }
+</style>

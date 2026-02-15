@@ -1,0 +1,77 @@
+---
+const today = new Date();
+---
+
+<footer>
+  <div class="footer-content">
+    <div class="social-links">
+      <a href="https://mastodon.social/@astro" target="_blank" rel="noopener noreferrer">
+        <span class="sr-only">Follow Astro on Mastodon</span>
+        🐘 Mastodon
+      </a>
+      <a href="https://twitter.com/astro" target="_blank" rel="noopener noreferrer">
+        <span class="sr-only">Follow Astro on Twitter</span>
+        🐦 Twitter
+      </a>
+      <a href="https://github.com/withastro/astro" target="_blank" rel="noopener noreferrer">
+        <span class="sr-only">Go to Astro's GitHub repo</span>
+        💻 GitHub
+      </a>
+    </div>
+    
+    <div class="copyright">
+      <p>© {today.getFullYear()} Your name here. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background-color: #0a0a0a;
+    color: white;
+    padding: 2em 1em;
+  }
+  
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2em;
+    margin-bottom: 1.5em;
+    flex-wrap: wrap;
+  }
+  
+  .social-links a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  
+  .social-links a:hover {
+    opacity: 0.7;
+  }
+  
+  .copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 1em;
+    opacity: 0.7;
+    font-size: 0.9em;
+  }
+  
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+</style>

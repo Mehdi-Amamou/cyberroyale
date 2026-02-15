@@ -1,0 +1,219 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Clash Royale Style">
+  <!-- Import Clash Royale CSS -->
+  <link rel="stylesheet" href="/src/styles/clash-royale.css" />
+  
+  <!-- Header with User Badge and Currency -->
+  <header>
+    <div class="max-w-7xl">
+      <!-- User Badge (Left) -->
+      <div class="user-badge">
+        <span class="crown">👑</span>
+        <div>
+          <div style="font-size: 0.875rem; opacity: 0.9;">Joueur</div>
+          <div class="xp">🏆 5847</div>
+        </div>
+      </div>
+
+      <!-- Currency (Right) -->
+      <div class="currency-display">
+        <div class="currency-badge currency-gold">
+          <span>🪙</span>
+          <span>125K</span>
+          <span class="plus-btn">+</span>
+        </div>
+        <div class="currency-badge currency-gems">
+          <span>💎</span>
+          <span>2,450</span>
+          <span class="plus-btn">+</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 100px;">
+    <div class="max-w-7xl mx-auto px-4 py-6">
+      
+      <!-- Combat Button (Hero) -->
+      <div class="combat-button floating">
+        <h1>⚔️ COMBAT! ⚔️</h1>
+      </div>
+
+      <!-- Stats Cards (Victoires, Arène, Cartes) -->
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="icon">⚔️</div>
+          <div class="value">847</div>
+          <div class="label">Victoires</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="icon">🛡️</div>
+          <div class="value">12</div>
+          <div class="label">Arène</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="icon">⚡</div>
+          <div class="value">97</div>
+          <div class="label">Cartes</div>
+        </div>
+      </div>
+
+      <!-- Card Collection -->
+      <div class="card-collection">
+        <h2>🃏 Cartes Favorites</h2>
+        
+        <div class="cards-grid">
+          <!-- Common Card -->
+          <div class="clash-card common">
+            <div class="card-level">Niv. 13</div>
+            <div style="text-align: center;">
+              <div class="card-icon">⚔️</div>
+              <div class="card-name">Chevalier</div>
+              <div class="card-rarity">Commun</div>
+            </div>
+          </div>
+
+          <!-- Epic Card -->
+          <div class="clash-card epic">
+            <div class="card-level">Niv. 10</div>
+            <div style="text-align: center;">
+              <div class="card-icon">🧙‍♀️</div>
+              <div class="card-name">Sorcière</div>
+              <div class="card-rarity">Épique</div>
+            </div>
+          </div>
+
+          <!-- Rare Card -->
+          <div class="clash-card rare">
+            <div class="card-level">Niv. 3</div>
+            <div style="text-align: center;">
+              <div class="card-icon">🐉</div>
+              <div class="card-name">Dragon</div>
+              <div class="card-rarity">Rare</div>
+            </div>
+          </div>
+
+          <!-- Legendary Card -->
+          <div class="clash-card legendary">
+            <div class="card-level">Niv. 11</div>
+            <div style="text-align: center;">
+              <div class="card-icon">😈</div>
+              <div class="card-name">Géant Squelette</div>
+              <div class="card-rarity">Légendaire</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Missions (CyberRank Style) -->
+      <div class="card-collection" style="margin-top: 4rem;">
+        <h2>🎯 Security Missions</h2>
+        
+        <div class="cards-grid">
+          <!-- Tier 1 Mission -->
+          <div class="mission-card">
+            <div class="tier-badge tier-1">Essential</div>
+            <div class="xp-badge">+50 XP</div>
+            <div style="margin-top: 3rem; text-align: center;">
+              <div style="font-size: 4rem; margin-bottom: 1rem;">🔐</div>
+              <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;">
+                Enable 2FA on Facebook
+              </h3>
+              <p style="opacity: 0.9; margin-bottom: 1rem;">
+                Protect your account from hijacking
+              </p>
+              <div style="background: rgba(251, 191, 36, 0.2); padding: 1rem; border-radius: 10px; border-left: 4px solid #fbbf24;">
+                <p style="font-size: 0.875rem;">
+                  💡 70% of Tunisian hacks start with Facebook
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 2 Mission -->
+          <div class="mission-card">
+            <div class="tier-badge tier-2">Important</div>
+            <div class="xp-badge">+100 XP</div>
+            <div style="margin-top: 3rem; text-align: center;">
+              <div style="font-size: 4rem; margin-bottom: 1rem;">🛡️</div>
+              <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;">
+                Secure WhatsApp
+              </h3>
+              <p style="opacity: 0.9; margin-bottom: 1rem;">
+                Enable 2-step verification
+              </p>
+              <div style="background: rgba(251, 191, 36, 0.2); padding: 1rem; border-radius: 10px; border-left: 4px solid #fbbf24;">
+                <p style="font-size: 0.875rem;">
+                  💡 Prevent SIM swap attacks
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 3 Mission -->
+          <div class="mission-card">
+            <div class="tier-badge tier-3">Advanced</div>
+            <div class="xp-badge">+200 XP</div>
+            <div style="margin-top: 3rem; text-align: center;">
+              <div style="font-size: 4rem; margin-bottom: 1rem;">🏦</div>
+              <h3 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;">
+                Secure Banking App
+              </h3>
+              <p style="opacity: 0.9; margin-bottom: 1rem;">
+                Enable all security features (BIAT, STB)
+              </p>
+              <div style="background: rgba(251, 191, 36, 0.2); padding: 1rem; border-radius: 10px; border-left: 4px solid #fbbf24;">
+                <p style="font-size: 0.875rem;">
+                  💡 Banking fraud +40% in Tunisia
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+
+  <nav class="bottom-nav">
+    <a href="/clash-demo" class="nav-item active">
+      <div class="icon">⚔️</div>
+      <div class="label">Combat</div>
+    </a>
+    
+    <a href="/leaderboard" class="nav-item ">
+      <div class="icon">🏆</div>
+      <div class="label">Classement</div>
+    </a>
+    
+    <a href="/news" class="nav-item">
+      <div class="icon">📣</div>
+      <div class="label">News</div>
+    </a>
+    
+    <a href="/Social" class="nav-item ">
+      <div class="icon">💬</div>
+      <div class="label">Social</div>
+    </a>
+    
+    <a href="/profile" class="nav-item">
+        <div class="icon">🪪</div>
+        <div class="label">Profile</div>
+      </a>
+  </nav>
+</Layout>
+
+<style>
+  /* Additional inline styles for this demo page */
+  .max-w-7xl {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+</style>

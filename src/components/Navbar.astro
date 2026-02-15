@@ -1,0 +1,29 @@
+---
+import HeaderLink from './HeaderLink.astro';
+---
+
+
+
+<style>
+  .main-navbar {
+    background-color: #1a1a1a;
+    padding: 1.5em 1em;
+    border-top: 2px solid #333;
+  }
+  
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3em;
+  }
+  
+  @media (max-width: 768px) {
+    .nav-container {
+      flex-direction: column;
+      gap: 1em;
+    }
+  }
+</style>

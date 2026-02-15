@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getUserRank } from '../consts';
+
+// Mock leaderboard data (in real app, this would come from database)
+const leaderboardData = [
+  { id: 1, username: "mehdi", avatar: "🇹🇳", xp: 8500, completedMissions: 10 },
+  { id: 2, username: "mariem", avatar: "🇹🇳", xp: 7200, completedMissions: 9 },
+  { id: 3, username: "anas", avatar: "🇹🇳", xp: 6800, completedMissions: 9 },
+  { id: 4, username: "rayan", avatar: "🇹🇳", xp: 5500, completedMissions: 8 },
+  { id: 5, username: "hamza", avatar: "🇹🇳", xp: 4900, completedMissions: 7 },
+  { id: 6, username: "kenza", avatar: "🇹🇳", xp: 4200, completedMissions: 7 },
+  { id: 7, username: "aziz", avatar: "🇹🇳", xp: 3800, completedMissions: 6 },
+  { id: 8, username: "omar", avatar: "🇹🇳", xp: 3500, completedMissions: 6 },
+  { id: 9, username: "lina", avatar: "🇹🇳", xp: 3200, completedMissions: 5 },
+  { id: 10, username: "yasine", avatar: "🇹🇳", xp: 2900, completedMissions: 5 }
+];
+
+// Add rank info to each user
+const leaderboard = leaderboardData.map((user) => ({
+  ...user,
+  rankInfo: getUserRank(user.xp)
+}));
+
+// Current user mock data
+const currentUser = {
+  username: "You",
+  xp: 0,
+  position: leaderboard.length + 1
+};
+
+// Medal emojis for top 3
+const medals = ["🥇", "🥈", "🥉"];
+---
+
+<Layout title="Leaderboard">
+  <link rel="stylesheet" href="/src/styles/clash-royale.css" />
+  <!-- XP Progress Bar -->
+  <div class="xp-bar">
+    <div class="xp-bar-fill" style="width: 0%;"></div>
+  </div><br><br>
+  
+  <div class="max-w-7xl mx-auto px-4 py-12">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 style="text-align: center;" class="text-5xl font-bold mb-4 text-gray-900">
+        🏆 Leaderboard
+      </h1>
+      <p style="text-align: center;" class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Compete with Tunisian cyber warriors to become the Most Cyber Aware User!
+      </p>
+    </div><br><br>
+
+    <!-- Top 3 Podium -->
+    
+
+    <!-- Full Leaderboard Table -->
+    <section class="bg-white/5 backdrop-blur rounded-xl shadow-lg overflow-hidden border-2 border-purple-500/30">
+      <div class="overflow-x-auto">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>User</th>
+              <th>Current Rank</th>
+              <th style="text-align: right;">XP</th>
+              <th style="text-align: right;">Missions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {leaderboard.map((user, index) => (
+              <tr>
+                <td>
+                  <div class="flex items-center gap-2">
+                    {index < 3 ? (
+                      <span class="rank-medal">{medals[index]}</span>
+                    ) : (
+                      <span class="rank-number">#{index + 1}</span>
+                    )}
+                  </div>
+                </td>
+                <td>
+                  <div class="user-info">
+                    <span class="user-avatar">{user.avatar}</span>
+                    <span class="user-name">{user.username}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class={`rank-badge ${
+                    user.rankInfo.current.name === 'Cyber Elite' ? 'cyber-elite' :
+                    user.rankInfo.current.name === 'Firewall Guardian' ? 'firewall-guardian' :
+                    user.rankInfo.current.name === 'Threat Hunter' ? 'threat-hunter' :
+                    'digital-rookie'
+                  }`}>
+                    <span>{user.rankInfo.current.emoji}</span>
+                    <span>{user.rankInfo.current.name}</span>
+                  </span>
+                </td>
+                <td style="text-align: right;">
+                  <span class="xp-value">{user.xp}</span>
+                </td>
+                <td style="text-align: right;">
+                  <span class="missions-value">{user.completedMissions}/10</span>
+                </td>
+              </tr>
+            ))}
+            
+            <!-- Current User Row -->
+            <tr class="user-row">
+              <td>
+                <span class="rank-number" style="color: #3b82f6;">#{currentUser.position}</span>
+              </td>
+              <td>
+                <div class="user-info">
+                  <span class="user-avatar">👤</span>
+                  <span class="user-name" style="color: #3b82f6;">{currentUser.username} (You)</span>
+                </div>
+              </td>
+              <td>
+                <span class="rank-badge digital-rookie">
+                  <span>🟢</span>
+                  <span>Digital Rookie</span>
+                </span>
+              </td>
+              <td style="text-align: right;">
+                <span class="xp-value" style="color: #3b82f6;">{currentUser.xp}</span>
+              </td>
+              <td style="text-align: right;">
+                <span class="missions-value">0/10</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-clash">
+      <div class="text-6xl mb-4">🚀</div>
+      <h2 style="text-align: center;">Ready to Climb the Ranks?</h2>
+      <p style="font-size: 1.125rem; text-align: center; color: white; opacity: 0.9; margin-bottom: 2rem;">
+        Complete security missions to earn XP and compete for the top spot!
+      </p>
+      <a href="/missions" class="btn-clash">
+        🎯 Start Missions Now
+      </a>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-grid">
+      <div class="stat-card-clash">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value">1,247</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+      
+      <div class="stat-card-clash">
+        <div class="stat-icon">🔐</div>
+        <div class="stat-value">8,932</div>
+        <div class="stat-label">Missions Completed</div>
+      </div>
+      
+      <div class="stat-card-clash">
+        <div class="stat-icon">🇹🇳</div>
+        <div class="stat-value">Tunisia</div>
+        <div class="stat-label" style="font-size: 0.875rem;">Securing Our Nation</div>
+      </div>
+    </section>
+  </div><br><br>
+  <nav class="bottom-nav">
+    <a href="/clash-demo" class="nav-item ">
+      <div class="icon">⚔️</div>
+      <div class="label">Combat</div>
+    </a>
+    
+    <a href="/leaderboard" class="nav-item active">
+      <div class="icon">🏆</div>
+      <div class="label">Classement</div>
+    </a>
+    
+    <a href="/news" class="nav-item">
+      <div class="icon">📣</div>
+      <div class="label">News</div>
+    </a>
+    
+    <a href="/Social" class="nav-item ">
+      <div class="icon">💬</div>
+      <div class="label">Social</div>
+    </a>
+    
+    <a href="/profile" class="nav-item">
+        <div class="icon">🪪</div>
+        <div class="label">Profile</div>
+      </a>
+  </nav>
+</Layout>
+

@@ -1,0 +1,568 @@
+/* ========================================
+   CYBERRANK TN - CLASH ROYALE STYLE CSS
+   ======================================== */
+
+/* Global Styles */
+:root {
+    /* Clash Royale Color Palette */
+    --royal-purple: #5b21b6;
+    --royal-purple-dark: #4c1d95;
+    --royal-blue: #1e40af;
+    --neon-pink: #ec4899;
+    --neon-orange: #f97316;
+    --bright-yellow: #fbbf24;
+    --clash-gold: #fcd34d;
+    
+    /* Gradients */
+    --gradient-purple: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+    --gradient-combat: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fbbf24 100%);
+    --gradient-gold: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    --gradient-blue: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    --gradient-pink: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    
+    /* Card Rarities (Clash Royale style) */
+    --common-gray: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+    --rare-orange: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+    --epic-purple: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
+    --legendary-gold: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 10px 15px rgba(0, 0, 0, 0.2);
+    --shadow-hard: 0 20px 25px rgba(0, 0, 0, 0.3);
+    --shadow-neon: 0 0 20px rgba(139, 92, 246, 0.6);
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', 'Supercell-Magic', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+  }
+  
+  /* Header - Clash Royale Style */
+  header {
+    background: linear-gradient(180deg, rgba(88, 28, 135, 0.95) 0%, rgba(76, 29, 149, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid #fbbf24;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  header .max-w-7xl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+  }
+  
+  /* User Badge (Top Left - Joueur style) */
+  .user-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    border: 3px solid #fbbf24;
+    box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+  }
+  
+  .user-badge .crown {
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  }
+  
+  .user-badge .xp {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #fbbf24;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+  
+  /* Currency Display (Top Right) */
+  .currency-display {
+    display: flex;
+    gap: 0.75rem;
+  }
+  
+  .currency-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1.125rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: transform 0.2s;
+  }
+  
+  .currency-badge:hover {
+    transform: scale(1.05);
+  }
+  
+  .currency-gold {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #7c2d12;
+  }
+  
+  .currency-gems {
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    color: white;
+  }
+  
+  .currency-badge .plus-btn {
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  /* Combat Button (Hero Section) */
+  .combat-button {
+    background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fcd34d 100%);
+    padding: 2rem 4rem;
+    border-radius: 20px;
+    border: 4px solid #fbbf24;
+    box-shadow: 0 8px 25px rgba(251, 191, 36, 0.5), inset 0 -4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .combat-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(251, 191, 36, 0.7), inset 0 -4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .combat-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shine 3s infinite;
+  }
+  
+  @keyframes shine {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+  }
+  
+  .combat-button h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: white;
+    text-shadow: 
+      0 4px 8px rgba(0, 0, 0, 0.5),
+      0 2px 4px rgba(120, 53, 15, 0.8);
+    letter-spacing: 4px;
+  }
+  
+  /* Stats Cards (Victoires, Arène, Cartes) */
+  .stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  
+  .stat-card {
+    background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 3px solid rgba(167, 139, 250, 0.5);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-6px);
+    border-color: #fbbf24;
+    box-shadow: 0 12px 30px rgba(251, 191, 36, 0.4);
+  }
+  
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 70%);
+    animation: pulse 3s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+  
+  .stat-card .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+  }
+  
+  .stat-card .value {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: 0.5rem;
+  }
+  
+  .stat-card .label {
+    font-size: 1.25rem;
+    color: #c4b5fd;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  
+  /* Card Collection (Cartes Favorites) */
+  .card-collection {
+    margin: 3rem 0;
+  }
+  
+  .card-collection h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fbbf24;
+    margin-bottom: 2rem;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  /* Clash Royale Card Style */
+  .clash-card {
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 4px solid;
+    cursor: pointer;
+  }
+  
+  .clash-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  }
+  
+  /* Card Rarities */
+  .clash-card.common {
+    background: var(--common-gray);
+    border-color: #9ca3af;
+  }
+  
+  .clash-card.rare {
+    background: var(--rare-orange);
+    border-color: #fb923c;
+  }
+  
+  .clash-card.epic {
+    background: var(--epic-purple);
+    border-color: #c084fc;
+    box-shadow: 0 10px 30px rgba(192, 132, 252, 0.4);
+  }
+  
+  .clash-card.legendary {
+    background: var(--legendary-gold);
+    border-color: #fcd34d;
+    box-shadow: 0 10px 30px rgba(252, 211, 77, 0.5);
+    animation: legendary-glow 2s infinite;
+  }
+  
+  @keyframes legendary-glow {
+    0%, 100% { box-shadow: 0 10px 30px rgba(252, 211, 77, 0.5); }
+    50% { box-shadow: 0 15px 40px rgba(252, 211, 77, 0.8); }
+  }
+  
+  /* Level Badge */
+  .card-level {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1rem;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+  
+  .clash-card .card-icon {
+    font-size: 5rem;
+    margin: 1rem 0;
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.5));
+  }
+  
+  .clash-card .card-name {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+    margin-bottom: 0.5rem;
+    text-transform: capitalize;
+  }
+  
+  .clash-card .card-rarity {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  
+  /* Bottom Navigation (Combat, Classement, etc.) */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, rgba(76, 29, 149, 0.98) 0%, rgba(88, 28, 135, 0.95) 100%);
+    backdrop-filter: blur(10px);
+    border-top: 3px solid #fbbf24;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+  
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: white;
+  }
+  
+  .nav-item:hover {
+    background: rgba(167, 139, 250, 0.2);
+    transform: translateY(-4px);
+  }
+  
+  .nav-item.active {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #7c2d12;
+    box-shadow: 0 4px 15px rgba(251, 191, 36, 0.5);
+  }
+  
+  .nav-item .icon {
+    font-size: 2rem;
+  }
+  
+  .nav-item .label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+  
+  /* Mission Cards (Security Missions) */
+  .mission-card {
+    background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%);
+    border: 3px solid #a78bfa;
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+  
+  .mission-card:hover {
+    transform: translateY(-8px);
+    border-color: #fbbf24;
+    box-shadow: 0 12px 35px rgba(251, 191, 36, 0.4);
+  }
+  
+  .mission-card .xp-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #7c2d12;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1.25rem;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  .mission-card .tier-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    border: 2px solid;
+  }
+  
+  .tier-badge.tier-1 {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-color: #6ee7b7;
+    color: white;
+  }
+  
+  .tier-badge.tier-2 {
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    border-color: #93c5fd;
+    color: white;
+  }
+  
+  .tier-badge.tier-3 {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    border-color: #d8b4fe;
+    color: white;
+  }
+  
+  /* Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .combat-button h1 {
+      font-size: 2rem;
+    }
+    
+    .stats-container {
+      grid-template-columns: 1fr;
+    }
+    
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .bottom-nav {
+      padding: 0.5rem;
+    }
+    
+    .nav-item {
+      padding: 0.5rem 0.75rem;
+    }
+    
+    .nav-item .label {
+      font-size: 0.75rem;
+    }
+  }
+  
+  /* Print/Screenshot Optimizations */
+  @media print {
+    .bottom-nav {
+      display: none;
+    }
+  }
+
+  /* COMING SOON */
+
+.coming-soon-wrapper {
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-bottom:120px;
+    }
+    
+    .coming-soon-card {
+    text-align:center;
+    background:linear-gradient(145deg,#1f2937,#111827);
+    padding:3rem 2.5rem;
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(251,191,36,.3);
+    border:2px solid #fbbf24;
+    animation:float 4s ease-in-out infinite;
+    }
+    
+    .rocket {
+    font-size:5rem;
+    }
+    
+    .coming-soon-card h1 {
+    margin-top:1rem;
+    font-size:2.5rem;
+    font-weight:900;
+    background:linear-gradient(135deg,#fbbf24,#f59e0b);
+    -webkit-background-clip:text;
+    color:transparent;
+    }
+    
+    .coming-soon-card p {
+    margin-top:1rem;
+    color:#e5e7eb;
+    }
+    
+    .pulse-button {
+    margin-top:2rem;
+    padding:.75rem 2rem;
+    background:linear-gradient(135deg,#fbbf24,#f59e0b);
+    border-radius:12px;
+    font-weight:900;
+    color:#7c2d12;
+    animation:pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+    0% {transform:scale(1);}
+    50% {transform:scale(1.05);}
+    100% {transform:scale(1);}
+    }
+    
+    @keyframes float {
+    0% {transform:translateY(0);}
+    50% {transform:translateY(-10px);}
+    100% {transform:translateY(0);}
+    }
+    

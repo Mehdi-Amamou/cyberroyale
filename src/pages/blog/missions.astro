@@ -1,0 +1,148 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MissionCard from '../../components/MissionCard.astro';
+import { MISSIONS } from '../../consts';
+
+// Group missions by tier
+const missionsByTier = {
+  1: MISSIONS.filter(m => m.tier === 1),
+  2: MISSIONS.filter(m => m.tier === 2),
+  3: MISSIONS.filter(m => m.tier === 3)
+};
+
+// Mock completed missions (in real app, this would come from user data)
+const completedMissions: string[] = [];
+---
+
+<Layout title="Missions">
+  <div class="max-w-7xl mx-auto px-4 py-12">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-5xl font-bold mb-4 text-gray-900">
+        🎯 Security Missions
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Complete these missions to secure your accounts and earn XP. 
+        Each mission is verified with AI to ensure you actually did it!
+      </p>
+    </div>
+
+    <!-- Mission Stats -->
+    <div class="grid md:grid-cols-4 gap-6 mb-12">
+      <div class="bg-white p-6 rounded-xl shadow-lg text-center border-2 border-gray-200">
+        <div class="text-3xl mb-2">📋</div>
+        <div class="text-3xl font-bold text-gray-900">{MISSIONS.length}</div>
+        <div class="text-sm text-gray-600">Total Missions</div>
+      </div>
+      
+      <div class="bg-green-50 p-6 rounded-xl shadow-lg text-center border-2 border-green-200">
+        <div class="text-3xl mb-2">✅</div>
+        <div class="text-3xl font-bold text-green-600">{completedMissions.length}</div>
+        <div class="text-sm text-gray-600">Completed</div>
+      </div>
+      
+      <div class="bg-blue-50 p-6 rounded-xl shadow-lg text-center border-2 border-blue-200">
+        <div class="text-3xl mb-2">⏳</div>
+        <div class="text-3xl font-bold text-blue-600">{MISSIONS.length - completedMissions.length}</div>
+        <div class="text-sm text-gray-600">Remaining</div>
+      </div>
+      
+      <div class="bg-purple-50 p-6 rounded-xl shadow-lg text-center border-2 border-purple-200">
+        <div class="text-3xl mb-2">🏆</div>
+        <div class="text-3xl font-bold text-purple-600">
+          {MISSIONS.reduce((sum, m) => sum + m.xp, 0)}
+        </div>
+        <div class="text-sm text-gray-600">Total XP Available</div>
+      </div>
+    </div>
+
+    <!-- Tier 1: Essential Missions -->
+    <section class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-bold border-2 border-green-500">
+          TIER 1: ESSENTIAL
+        </div>
+        <p class="text-gray-600">Start here! These are the most critical security basics.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {missionsByTier[1].map((mission) => (
+          <MissionCard 
+            mission={mission}
+            completed={completedMissions.includes(mission.id)}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Tier 2: Important Missions -->
+    <section class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full font-bold border-2 border-blue-500">
+          TIER 2: IMPORTANT
+        </div>
+        <p class="text-gray-600">Level up your protection with these advanced steps.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {missionsByTier[2].map((mission) => (
+          <MissionCard 
+            mission={mission}
+            completed={completedMissions.includes(mission.id)}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Tier 3: Advanced Missions -->
+    <section class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full font-bold border-2 border-purple-500">
+          TIER 3: ADVANCED
+        </div>
+        <p class="text-gray-600">Master-level security for true cyber warriors.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {missionsByTier[3].map((mission) => (
+          <MissionCard 
+            mission={mission}
+            completed={completedMissions.includes(mission.id)}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Help Section -->
+    <section class="bg-blue-50 p-8 rounded-xl border-2 border-blue-200">
+      <div class="flex items-start gap-4">
+        <div class="text-5xl shrink-0">💡</div>
+        <div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">
+            How Mission Verification Works
+          </h3>
+          <div class="space-y-3 text-gray-700">
+            <p>
+              <strong>1. Complete the security task</strong> (e.g., enable 2FA on Facebook)
+            </p>
+            <p>
+              <strong>2. Take a screenshot</strong> showing the security feature is enabled
+            </p>
+            <p>
+              <strong>3. Upload it</strong> and our AI will verify it's legitimate
+            </p>
+            <p>
+              <strong>4. Earn XP instantly</strong> once verified and climb the ranks! 🏆
+            </p>
+          </div>
+          <div class="mt-4 p-4 bg-yellow-100 border-l-4 border-yellow-500 rounded">
+            <p class="text-sm text-yellow-900">
+              <strong>Privacy Note:</strong> We NEVER ask for passwords or access to your accounts. 
+              Screenshots are encrypted and deleted after 24 hours.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
